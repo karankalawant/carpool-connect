@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Campus Carpool Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        header {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .header-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        header .buttons a {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #0066cc;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin: 0 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        header .buttons a:hover {
+            background-color: #005bb5;
+        }
+        .feedback-container {
+            max-width: 800px;
+            margin: 5rem auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+        .feedback-container h2 {
+            text-align: center;
+            color: #003366;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .feedback-container p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+        input, textarea {
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+        }
+        textarea {
+            resize: none;
+            height: 150px;
+        }
+        button {
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            align-self: center;
+            width: 150px;
+        }
+        button:hover {
+            background-color: #005bb5;
+        }
+        footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-text">Campus Carpool Connect</div>
+        <div class="buttons">
+            <a href="/">Home</a>
+            <a href="/profile">Profile</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </header>
+    <div class="feedback-container">
+        <h2>We Value Your Feedback</h2>
+        <p>Your feedback helps us improve and serve you better!</p>
+        <form action="/submit-feedback" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+            <label for="feedback">Feedback:</label>
+            <textarea id="feedback" name="feedback" placeholder="Share your thoughts..." required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <footer>
+        &copy; 2024 Campus Carpool Connect. All rights reserved.
+    </footer>
+</body>
+</html>

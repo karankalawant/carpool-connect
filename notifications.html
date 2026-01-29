@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            min-height: 550px;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            padding-right: 120px; /* Added space for the buttons */
+        }
+
+        li:hover {
+            background-color: #f1f1f1;
+        }
+
+        li.read {
+            background-color: #d4edda;
+            text-decoration: line-through;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        small {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .read-btn, .ignore-btn {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            position: absolute;
+            bottom: 10px;
+        }
+
+        .read-btn {
+            background-color: #28a745;
+            color: white;
+            right: 90px; /* Adjusted right margin for better spacing */
+        }
+
+        .ignore-btn {
+            background-color: #dc3545;
+            color: white;
+            right: 10px;
+        }
+
+        .read-btn:hover {
+            background-color: #218838;
+        }
+
+        .ignore-btn:hover {
+            background-color: #c82333;
+        }
+
+        .tick {
+            color: #28a745;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .no-notifications {
+            font-size: 1.2rem;
+            color: #888;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Notifications</h1>
+    <div class="container">
+        {% if notifications %}
+            <ul>
+                {% for notification in notifications %}
+                    <li onclick="toggleReadStatus(this)">
+                        <p>{{ notification['message'] }}</p>
+                        <small>{{ notification['timestamp'] }}</small>
+                        <button class="read-btn">
+                            <span class="tick">✓</span> Mark as Read
+                        </button>
+                        <button class="ignore-btn" onclick="ignoreNotification(event, this)">
+                            Ignore
+                        </button>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-notifications">No notifications yet.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        function toggleReadStatus(notificationElement) {
+            // Toggle the 'read' class on the clicked notification
+            notificationElement.classList.toggle('read');
+            
+            // Get the button and tick span elements
+            const button = notificationElement.querySelector('.read-btn');
+            const tickSpan = button.querySelector('.tick');
+            
+            // Toggle the button visibility and tick mark display
+            if (notificationElement.classList.contains('read')) {
+                button.style.display = 'inline-block';
+                tickSpan.style.display = 'inline';
+                button.innerHTML = '<span class="tick">✓</span> Mark as Unread';
+            } else {
+                button.style.display = 'none';
+            }
+        }
+
+        function ignoreNotification(event, ignoreButton) {
+            // Prevent the click event from propagating to the notification click handler
+            event.stopPropagation();
+            
+            // Remove the notification element from the DOM
+            const notificationElement = ignoreButton.closest('li');
+            notificationElement.remove();
+        }
+    </script>
+</body>
+</html>
+

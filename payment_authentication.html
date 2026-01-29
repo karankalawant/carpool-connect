@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Authentication - Campus Carpool Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header, footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin: 2rem;
+        }
+        h1 {
+            font-family: 'Raleway', sans-serif;
+            color: #003366;
+            margin-bottom: 1.5rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        input, select {
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+        .btn {
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #005bb5;
+        }
+        .payment-options {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Campus Carpool Connect - Payment Authentication
+    </header>
+    <main>
+        <h1>Payment Authentication</h1>
+        <form action="" method="POST">
+            <label for="paymentMethod">Choose Payment Method:</label>
+            <select id="paymentMethod" name="paymentMethod" class="payment-options" required>
+                <option value="" disabled selected>Select a payment method</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="upi">UPI</option>
+                <option value="netBanking">Net Banking</option>
+            </select>
+
+            <div id="cardDetails" style="display: none;">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter your card number"required>
+                
+                <label for="expiryDate">Expiry Date:</label>
+                <input type="month" id="expiryDate" name="expiryDate"required>
+                
+                <label for="cvv">CVV:</label>
+                <input type="password" id="cvv" name="cvv" placeholder="Enter CVV"required>
+            </div>
+
+            <div id="upiDetails" style="display: none;">
+                <label for="upiId">UPI ID:</label>
+                <input type="text" id="upiId" name="upiId" placeholder="example@upi">
+            </div>
+
+            <div id="netBankingDetails" style="display: none;">
+                <label for="bankName">Bank Name:</label>
+                <input type="text" id="bankName" name="bankName" placeholder="Enter your bank name">
+                
+                <label for="accountNumber">Account Number:</label>
+                <input type="text" id="accountNumber" name="accountNumber" placeholder="Enter account number">
+                
+                <label for="ifscCode">IFSC Code:</label>
+                <input type="text" id="ifscCode" name="ifscCode" placeholder="Enter IFSC code">
+            </div>
+
+            <button type="submit" class="btn">Authenticate</button>
+        </form>
+    </main>
+    <footer>
+        &copy; 2024 Campus Carpool Connect. All rights reserved.
+    </footer>
+
+    <script>
+        const paymentMethodSelect = document.getElementById('paymentMethod');
+        const cardDetails = document.getElementById('cardDetails');
+        const upiDetails = document.getElementById('upiDetails');
+        const netBankingDetails = document.getElementById('netBankingDetails');
+
+        paymentMethodSelect.addEventListener('change', function() {
+            cardDetails.style.display = 'none';
+            upiDetails.style.display = 'none';
+            netBankingDetails.style.display = 'none';
+
+            if (this.value === 'card') {
+                cardDetails.style.display = 'block';
+            } else if (this.value === 'upi') {
+                upiDetails.style.display = 'block';
+            } else if (this.value === 'netBanking') {
+                netBankingDetails.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

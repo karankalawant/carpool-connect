@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | Campus Carpool Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your existing styles here */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        header, footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+        .profile-container {
+            max-width: 800px;
+            min-height: 550px;
+            margin: 5rem auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border:none;
+            margin: 0 auto 1rem;
+        }
+        .user-info {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.2rem;
+            color: #003366;
+            margin-bottom: 2rem;
+        }
+        .user-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .profile-actions a, .delete-profile-btn {
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background-color: #0066cc;
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .profile-actions a:hover, .delete-profile-btn:hover {
+            background-color: #005bb5;
+        }
+        .delete-profile-btn {
+            background-color: #cc0000; /* Red color */
+        }
+        .delete-profile-btn:hover {
+            background-color: #b30000;
+        }
+        .ride-history {
+            margin-top: 3rem;
+            text-align: left;
+        }
+        .ride-history h3 {
+            font-size: 1.5rem;
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+        .ride-history table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .ride-history th, .ride-history td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: center;
+        }
+        .ride-history th {
+            background-color: #0066cc;
+            color: #ffffff;
+        }
+        .ride-history tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-text">Campus Carpool Connect - User Profile</div>
+    </header>
+    <div class="profile-container">
+        <img src="https://media.istockphoto.com/id/1393750072/vector/flat-white-icon-man-for-web-design-silhouette-flat-illustration-vector-illustration-stock.jpg?s=612x612&w=0&k=20&c=s9hO4SpyvrDIfELozPpiB_WtzQV9KhoMUP9R9gVohoU=" alt="Profile Picture" class="profile-picture">
+        <h1>Welcome, <span id="username">{{ user['username'] }}</span></h1>
+        <div class="profile-details">
+            <p><strong>Email:</strong> {{ user['emailId'] }}</p>
+            
+        </div>
+        <div class="profile-actions">
+            <button type="button" class="delete-profile-btn">Delete Profile</button>
+        </div>
+    </div>
+    <footer>
+        &copy; 2024 Campus Carpool Connect. All rights reserved.
+    </footer>
+</body>
+</html>

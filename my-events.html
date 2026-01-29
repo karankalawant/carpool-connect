@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Booked Rides</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header, footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            margin-bottom: 5rem;
+            max-width: 1000px;
+            min-height: 550px;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #FFFFFF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        th {
+            background-color: #003366;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .button {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #c82333;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        #priceTable {
+            display: none;
+            margin-top: 2rem;
+            width: 80%;
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #priceTable h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        #priceTable table {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        #priceTable th, #priceTable td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #priceTable th {
+            background-color: #003366;
+            color: white;
+        }
+
+        #paymentAuthBtn {
+            margin-top: 2rem;
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #paymentAuthBtn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Campus Carpool Connect - My Booked Rides
+    </header>
+    
+    <div class="container">
+        {% if user_events %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ride From</th>
+                        <th>Ride To</th>
+                        <th>Ride Date</th>
+                        <th>Offered by</th>
+                        <th>Booked by</th>
+                        <th>Ride Time</th>
+                        <th colspan="2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ride in user_events %}
+                        <tr>
+                            <td>{{ ride.from_location }}</td>
+                            <td>{{ ride.to_location }}</td>
+                            <td>{{ ride.date }}</td>
+                            <td>{{ ride.rider_username }}</td>
+                            <td>{{ session['username'] }}</td>
+                            <td>{{ ride.time }}</td>
+                            <td>
+                                <form action="{{ url_for('delete_ride', event_id=ride.id) }}" method="POST">
+                                    <button type="submit" class="button">Cancel Booking</button>
+                                </form>                                
+                            </td>
+                            <td>
+                                <button 
+                                    class="button fee-structure-btn" 
+                                    data-price="{{ ride.price }}" 
+                                    data-ride-id="{{ ride.id }}" 
+                                    onclick="showPriceTable(this)">
+                                    Fee Structure
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No booked rides found.</p>
+        {% endif %}
+    </div>
+    
+    <!-- Price Table -->
+    <div id="priceTable" style="display: none;">
+        <h2>Fee Structure</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Fee</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Carpool Booking Fee</td>
+                    <td id="ridePrice"></td>
+                </tr>
+                <tr>
+                    <td>Convenience Charges</td>
+                    <td>₹20</td>
+                </tr>
+                <tr> 
+                    <td>Total</td>
+                    <td id="totalPrice"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button id="paymentAuthBtn" onclick="redirectToPayment()">Proceed to Payment Authentication</button>
+    </div>
+    
+    <footer>
+        &copy; 2024 Campus Carpool Connect. All rights reserved.
+    </footer>
+    
+    <script>
+        let selectedRideId = null;
+    
+        // Show Price Table
+        function showPriceTable(button) {
+            const priceTable = document.getElementById('priceTable');
+            const ridePriceCell = document.getElementById('ridePrice');
+            const totalPriceCell = document.getElementById('totalPrice');
+            const ridePrice = parseInt(button.getAttribute('data-price'), 10);
+            const additionalFee = 20;
+    
+            // Set ride price
+            ridePriceCell.textContent = `₹${ridePrice}`;
+    
+            // Calculate and set total price
+            const totalPrice = ridePrice + additionalFee;
+            totalPriceCell.textContent = `₹${totalPrice}`;
+    
+            // Update selectedRideId
+            selectedRideId = button.getAttribute('data-ride-id');
+    
+            // Show the table
+            priceTable.style.display = 'block';
+    
+            // Scroll to price table
+            priceTable.scrollIntoView({ behavior: 'smooth' });
+        }
+    
+        // Redirect to payment
+        function redirectToPayment() {
+            if (selectedRideId) {
+                window.location.href = `/payment_authentication/${selectedRideId}`;
+            } else {
+                alert('Please select a ride to proceed with payment authentication.');
+            }
+        }
+    </script>
+    
+    </body>
+    
+</html>
+
